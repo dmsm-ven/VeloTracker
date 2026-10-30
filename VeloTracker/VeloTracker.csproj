@@ -7,6 +7,8 @@
     <RootNamespace>VeloTracker</RootNamespace>
     <AssemblyName>VeloTracker</AssemblyName>
     <ApplicationIcon Condition="Exists('Resources\\VeloTracker.ico')">Resources\VeloTracker.ico</ApplicationIcon>
+	<PublishReadyToRun>true</PublishReadyToRun>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="Assets\app-icon.ico" />
