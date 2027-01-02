@@ -108,6 +108,41 @@ public sealed class RideClockFaceFillConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
+public sealed class RideClockPartialFillGeometryConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var totalMinutes = value is int minutes ? Math.Clamp(minutes, 0, 360) : 0;
+        var elapsedMinutes = Math.Clamp(totalMinutes - 120, 0, 60);
+
+        if (elapsedMinutes is not (15 or 30 or 45))
+            return Geometry.Empty;
+
+        var angle = elapsedMinutes / 60d * 360d;
+        var radians = angle * Math.PI / 180d;
+        const double center = 27d;
+        const double radius = 25d;
+
+        var end = new Point(
+            center + radius * Math.Sin(radians),
+            center - radius * Math.Cos(radians));
+
+        var geometry = new StreamGeometry();
+        using (var context = geometry.Open())
+        {
+            context.BeginFigure(new Point(center, center), true, true);
+            context.LineTo(new Point(center, center - radius), true, false);
+            context.ArcTo(end, new Size(radius, radius), 0,
+                angle > 180d, SweepDirection.Clockwise, true, false);
+        }
+
+        geometry.Freeze();
+        return geometry;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 public sealed class RideDurationLabelConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
