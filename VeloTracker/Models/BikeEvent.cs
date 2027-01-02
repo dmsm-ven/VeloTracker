@@ -23,6 +23,22 @@ public sealed class BikeEvent
     private static readonly CultureInfo RuCulture = CultureInfo.GetCultureInfo("ru-RU");
 
     // Presentation-only, computed (get-only, so not persisted or mapped from SQLite).
+    public string EventDateWithDayOfWeek => $"{EventDate:dd.MM.yyyy} · {DayOfWeekText}";
+
+    public string AverageTimeText
+    {
+        get
+        {
+            if (AverageTimeMinutes is not int minutes || minutes <= 0)
+                return "—";
+
+            var hours = minutes / 60;
+            var remainingMinutes = minutes % 60;
+            return hours == 0 ? $"{remainingMinutes} мин." :
+                remainingMinutes == 0 ? $"{hours} ч." : $"{hours} ч. {remainingMinutes} мин.";
+        }
+    }
+
     public string DayOfWeekText
     {
         get
