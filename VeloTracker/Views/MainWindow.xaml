@@ -136,7 +136,6 @@
                                         BorderThickness="1" CornerRadius="8">
                                     <UniformGrid Rows="1" Columns="6">
                                         <Button Tag="1" Click="RideDurationClock_Click"
-                                                1}"
                                                 ToolTip="Часы 1: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
@@ -172,7 +171,6 @@
                                             </StackPanel>
                                         </Button>
                                         <Button Tag="2" Click="RideDurationClock_Click"
-                                                2}"
                                                 ToolTip="Часы 2: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
@@ -208,7 +206,6 @@
                                             </StackPanel>
                                         </Button>
                                         <Button Tag="3" Click="RideDurationClock_Click"
-                                                3}"
                                                 ToolTip="Часы 3: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
@@ -244,7 +241,6 @@
                                             </StackPanel>
                                         </Button>
                                         <Button Tag="4" Click="RideDurationClock_Click"
-                                                4}"
                                                 ToolTip="Часы 4: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
@@ -280,7 +276,6 @@
                                             </StackPanel>
                                         </Button>
                                         <Button Tag="5" Click="RideDurationClock_Click"
-                                                5}"
                                                 ToolTip="Часы 5: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
@@ -316,7 +311,6 @@
                                             </StackPanel>
                                         </Button>
                                         <Button Tag="6" Click="RideDurationClock_Click"
-                                                6}"
                                                 ToolTip="Часы 6: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
