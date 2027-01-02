@@ -26,13 +26,13 @@ public partial class MainWindow : FluentWindow
             viewModel.UpdateRideDurationFromText(textBox.Text);
     }
 
-    private void RideDurationQuarter_Click(object sender, RoutedEventArgs e)
+    private void RideDurationClock_Click(object sender, RoutedEventArgs e)
     {
         if (DataContext is not MainViewModel viewModel || sender is not System.Windows.Controls.Button button)
             return;
 
-        if (int.TryParse(button.Tag?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes))
-            viewModel.SetRideDurationFromSelector(minutes);
+        if (int.TryParse(button.Tag?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
+            viewModel.CycleRideDurationClock(hourIndex);
     }
 
     // ПКМ по строке выделяет её, чтобы контекстное меню работало именно с ней.
@@ -69,17 +69,38 @@ public partial class MainWindow : FluentWindow
 }
 
 
-public sealed class DurationQuarterBrushConverter : IValueConverter
+public sealed class RideClockValueConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        var selectedMinutes = value is int minutes ? minutes : 0;
-        var threshold = int.TryParse(parameter?.ToString(), out var parsed) ? parsed : int.MaxValue;
-        return Application.Current.TryFindResource("AccentBrush") is Brush accent && selectedMinutes >= threshold
-            ? accent
-            : Application.Current.TryFindResource("ComboBoxBorderBrush") as Brush ?? Brushes.Transparent;
+        var total = value is int minutes ? minutes : 0;
+        if (!int.TryParse(parameter?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
+            return "0";
+
+        var baseMinutes = hourIndex * 60;
+        var localMinutes = total == 0 ? 0 :
+            total >= baseMinutes - 45 && total <= baseMinutes
+                ? total - (baseMinutes - 60)
+                : 0;
+        return localMinutes.ToString(CultureInfo.InvariantCulture);
     }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
-        Binding.DoNothing;
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
+public sealed class RideClockAngleConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var display = new RideClockValueConverter().Convert(value, targetType, parameter, culture)?.ToString();
+        return display switch
+        {
+            "15" => 90d,
+            "30" => 180d,
+            "45" => 270d,
+            _ => 0d
+        };
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
