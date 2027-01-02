@@ -80,6 +80,7 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<BikeEvent> PartEvents { get; } = new();
 
     [ObservableProperty] private double totalDistanceKm;
+    [ObservableProperty] private double maxRideDistanceKm = 1;
     [ObservableProperty] private int totalRideCount;
     [ObservableProperty] private EventCategoryOption? selectedCategory;
     [ObservableProperty] private EventOption? selectedOption;
@@ -285,6 +286,11 @@ public partial class MainViewModel : ObservableObject
                 }
                 TotalRideCount = summary.RideCount;
                 TotalDistanceKm = summary.TotalDistanceKm;
+                MaxRideDistanceKm = Math.Max(1, RideEvents
+                    .Where(x => x.DistanceKm.HasValue)
+                    .Select(x => x.DistanceKm!.Value)
+                    .DefaultIfEmpty(1)
+                    .Max());
                 OnPropertyChanged(nameof(HistorySummary));
             });
         }
