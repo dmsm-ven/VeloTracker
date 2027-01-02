@@ -2,6 +2,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Globalization;
+using System.Windows.Data;
 using VeloTracker.ViewModels;
 using Wpf.Ui.Controls;
 
@@ -49,4 +51,20 @@ public partial class MainWindow : FluentWindow
         }
         return null;
     }
+}
+
+
+public sealed class DurationQuarterBrushConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var selectedMinutes = value is int minutes ? minutes : 0;
+        var threshold = int.TryParse(parameter?.ToString(), out var parsed) ? parsed : int.MaxValue;
+        return Application.Current.TryFindResource("AccentBrush") is Brush accent && selectedMinutes >= threshold
+            ? accent
+            : Application.Current.TryFindResource("ComboBoxBorderBrush") as Brush ?? Brushes.Transparent;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+        Binding.DoNothing;
 }
