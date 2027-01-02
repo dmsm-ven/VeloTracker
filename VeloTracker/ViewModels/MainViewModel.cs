@@ -109,13 +109,20 @@ public partial class MainViewModel : ObservableObject
             : 0;
     }
 
-    public void SetRideDurationFromSelector(int minutes)
+    public void CycleRideDurationClock(int hourIndex)
     {
-        if (minutes is < 15 or > 360 || minutes % 15 != 0)
+        if (hourIndex is < 1 or > 6)
             return;
 
-        AverageTimeMinutesText = minutes.ToString(CultureInfo.CurrentCulture);
-        SelectedRideDurationMinutes = minutes;
+        // Каждые часы выбирают свой диапазон:
+        // 2-й циферблат: 120 -> 75 -> 90 -> 105 -> 0 -> 120.
+        var hourBase = hourIndex * 60;
+        var values = new[] { hourBase, hourBase - 45, hourBase - 30, hourBase - 15, 0 };
+        var currentIndex = Array.IndexOf(values, SelectedRideDurationMinutes);
+        var nextValue = values[(currentIndex + 1) % values.Length];
+
+        AverageTimeMinutesText = nextValue.ToString(CultureInfo.CurrentCulture);
+        SelectedRideDurationMinutes = nextValue;
     }
 
     [RelayCommand]
@@ -124,7 +131,8 @@ public partial class MainViewModel : ObservableObject
         if (!int.TryParse(minutesText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes))
             return;
 
-        SetRideDurationFromSelector(minutes);
+        AverageTimeMinutesText = Math.Clamp(minutes, 0, 360).ToString(CultureInfo.CurrentCulture);
+        SelectedRideDurationMinutes = Math.Clamp(minutes, 0, 360);
     }
 
     partial void OnTotalDistanceKmChanged(double value) => OnPropertyChanged(nameof(HistorySummary));
