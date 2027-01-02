@@ -212,6 +212,8 @@
                                                 <Grid Width="54" Height="54">
                                                     <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=3}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <Path Data="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockPartialFillGeometryConverter}}"
+                                                          Fill="#696969" IsHitTestVisible="False"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
                                                                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
