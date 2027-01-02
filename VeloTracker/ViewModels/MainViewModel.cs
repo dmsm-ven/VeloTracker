@@ -173,7 +173,7 @@ public partial class MainViewModel : ObservableObject
             distance = parsed;
             if (!string.IsNullOrWhiteSpace(AverageTimeMinutesText))
             {
-                if (!int.TryParse(AverageTimeMinutesText, NumberStyles.Integer, CultureInfo.CurrentCulture, out var parsedMinutes) || parsedMinutes <= 0 || parsedMinutes > 1440)
+                if (!int.TryParse(AverageTimeMinutesText, NumberStyles.Integer, CultureInfo.CurrentCulture, out var parsedMinutes) || parsedMinutes <= 0 || parsedMinutes > 360)
                 {
                     StatusMessage = "Среднее время должно быть целым числом минут от 1 до 360.";
                     return;
