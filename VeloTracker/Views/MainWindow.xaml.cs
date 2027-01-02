@@ -69,37 +69,41 @@ public partial class MainWindow : FluentWindow
 }
 
 
-public sealed class RideClockValueConverter : IValueConverter
+public sealed class RideClockIsDisabledConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         var total = value is int minutes ? minutes : 0;
         if (!int.TryParse(parameter?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
-            return "0";
+            return false;
 
-        var baseMinutes = hourIndex * 60;
-        var localMinutes = total == 0 ? 0 :
-            total >= baseMinutes - 45 && total <= baseMinutes
-                ? total - (baseMinutes - 60)
-                : 0;
-        return localMinutes.ToString(CultureInfo.InvariantCulture);
+        // A clock stays active at its own full-hour value so it can cycle to +15 minutes.
+        return total > hourIndex * 60;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
-public sealed class RideClockAngleConverter : IValueConverter
+public sealed class RideDurationLabelConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        var display = new RideClockValueConverter().Convert(value, targetType, parameter, culture)?.ToString();
-        return display switch
-        {
-            "15" => 90d,
-            "30" => 180d,
-            "45" => 270d,
-            _ => 0d
-        };
+        var total = value is int minutes ? Math.Clamp(minutes, 0, 360) : 0;
+        var hours = total / 60;
+        var remainingMinutes = total % 60;
+
+        if (total == 0)
+            return "Среднее время";
+
+        var hourWord = hours % 10 == 1 && hours % 100 != 11 ? "час" :
+            hours % 10 is >= 2 and <= 4 && (hours % 100 < 12 || hours % 100 > 14) ? "часа" : "часов";
+
+        if (hours == 0)
+            return $"Среднее время ({remainingMinutes} мин.)";
+
+        return remainingMinutes == 0
+            ? $"Среднее время ({hours} {hourWord})"
+            : $"Среднее время ({hours} {hourWord} {remainingMinutes} мин.)";
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
