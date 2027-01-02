@@ -90,16 +90,19 @@ public sealed class RideClockAngleConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
 }
 
-public sealed class RideClockIsDisabledConverter : IValueConverter
+public sealed class RideClockFaceFillConverter : IValueConverter
 {
+    private static readonly Brush CompletedBrush = new SolidColorBrush(Color.FromRgb(105, 105, 105));
+    private static readonly Brush NormalBrush = new SolidColorBrush(Color.FromRgb(32, 32, 32));
+
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        var total = value is int minutes ? minutes : 0;
+        var total = value is int minutes ? Math.Clamp(minutes, 0, 360) : 0;
         if (!int.TryParse(parameter?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
-            return false;
+            return NormalBrush;
 
-        // A clock stays active at its own full-hour value so it can cycle to +15 minutes.
-        return total > hourIndex * 60;
+        // Only fully elapsed hours to the left are highlighted; every clock remains clickable.
+        return total >= hourIndex * 60 ? CompletedBrush : NormalBrush;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
