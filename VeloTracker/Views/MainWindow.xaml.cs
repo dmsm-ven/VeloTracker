@@ -20,6 +20,21 @@ public partial class MainWindow : FluentWindow
         Loaded += async (_, _) => await viewModel.LoadEventsCommand.ExecuteAsync(null);
     }
 
+    private void RideDurationTextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+    {
+        if (DataContext is MainViewModel viewModel && sender is System.Windows.Controls.TextBox textBox)
+            viewModel.UpdateRideDurationFromText(textBox.Text);
+    }
+
+    private void RideDurationQuarter_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not MainViewModel viewModel || sender is not System.Windows.Controls.Button button)
+            return;
+
+        if (int.TryParse(button.Tag?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes))
+            viewModel.SetRideDurationFromSelector(minutes);
+    }
+
     // ПКМ по строке выделяет её, чтобы контекстное меню работало именно с ней.
     private void HistoryGrid_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
     {
