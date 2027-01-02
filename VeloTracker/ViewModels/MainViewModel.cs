@@ -88,6 +88,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string itemName = string.Empty;
     [ObservableProperty] private string distanceKmText = "20";
     [ObservableProperty] private string averageTimeMinutesText = string.Empty;
+    [ObservableProperty] private int selectedRideDurationMinutes;
     [ObservableProperty] private string costText = string.Empty;
     [ObservableProperty] private string statusMessage = "Готово к работе";
     [ObservableProperty] private bool isBusy;
@@ -98,6 +99,21 @@ public partial class MainViewModel : ObservableObject
     public bool ShowsSubtype => !IsRideEvent;
     public string ActiveViewTitle => IsRideEvent ? "Километраж" : IsMaintenanceEvent ? "Обслуживание" : "Детали";
     public string HistorySummary => $"Записей в списке: {Events.Count} · Поездок всего: {TotalRideCount} · Пробег всего: {TotalDistanceKm:N1} км";
+
+    partial void OnAverageTimeMinutesTextChanged(string value)
+    {
+        SelectedRideDurationMinutes = int.TryParse(value, NumberStyles.Integer, CultureInfo.CurrentCulture, out var minutes)
+            ? Math.Clamp(minutes, 0, 360)
+            : 0;
+    }
+
+    [RelayCommand]
+    private void SetRideDuration(int minutes)
+    {
+        if (minutes is < 15 or > 360 || minutes % 15 != 0) return;
+        SelectedRideDurationMinutes = minutes;
+        AverageTimeMinutesText = minutes.ToString(CultureInfo.CurrentCulture);
+    }
 
     partial void OnTotalDistanceKmChanged(double value) => OnPropertyChanged(nameof(HistorySummary));
     partial void OnTotalRideCountChanged(int value) => OnPropertyChanged(nameof(HistorySummary));
@@ -158,7 +174,7 @@ public partial class MainViewModel : ObservableObject
             {
                 if (!int.TryParse(AverageTimeMinutesText, NumberStyles.Integer, CultureInfo.CurrentCulture, out var parsedMinutes) || parsedMinutes <= 0 || parsedMinutes > 1440)
                 {
-                    StatusMessage = "Среднее время должно быть целым числом минут от 1 до 1440.";
+                    StatusMessage = "Среднее время должно быть целым числом минут от 1 до 360.";
                     return;
                 }
                 averageTimeMinutes = parsedMinutes;
@@ -199,7 +215,7 @@ public partial class MainViewModel : ObservableObject
             Notes = string.Empty;
             ItemName = string.Empty;
             CostText = string.Empty;
-            if (IsRideEvent) { DistanceKmText = string.Empty; AverageTimeMinutesText = string.Empty; }
+            if (IsRideEvent) { DistanceKmText = string.Empty; AverageTimeMinutesText = string.Empty; SelectedRideDurationMinutes = 0; }
             await LoadEventsAsync();
         }
         catch (Exception ex) { StatusMessage = $"Не удалось сохранить событие: {ex.Message}"; }
