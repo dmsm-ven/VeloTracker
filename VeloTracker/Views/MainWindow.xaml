@@ -8,7 +8,8 @@
         WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True">
     <ui:FluentWindow.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
-        <local:DurationQuarterBrushConverter x:Key="DurationQuarterBrushConverter" />
+        <local:RideClockAngleConverter x:Key="RideClockAngleConverter" />
+        <local:RideClockValueConverter x:Key="RideClockValueConverter" />
         <Style x:Key="MenuTileBaseStyle" TargetType="Button">
             <Setter Property="Height" Value="62"/><Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="10,6"/><Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
@@ -124,87 +125,250 @@
                         <StackPanel Grid.Column="1" Margin="0,0,12,0">
                             <StackPanel Visibility="{Binding IsRideEvent, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Среднее время, мин" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
-                                <ui:TextBox Text="{Binding AverageTimeMinutesText, UpdateSourceTrigger=PropertyChanged}" TextChanged="RideDurationTextBox_TextChanged" Height="34" ToolTip="Время поездки в минутах; можно ввести вручную или выбрать на часах"/>
-                                <Border Height="60" Margin="0,5,0,0" Padding="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource ComboBoxBorderBrush}" BorderThickness="1" CornerRadius="8">
-                                    <UniformGrid Rows="1" Columns="6"><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="15" Click="RideDurationQuarter_Click" ToolTip="15 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=15}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="30" Click="RideDurationQuarter_Click" ToolTip="30 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=30}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="45" Click="RideDurationQuarter_Click" ToolTip="45 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=45}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="60" Click="RideDurationQuarter_Click" ToolTip="60 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=60}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="1 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="75" Click="RideDurationQuarter_Click" ToolTip="75 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=75}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="90" Click="RideDurationQuarter_Click" ToolTip="90 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=90}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="105" Click="RideDurationQuarter_Click" ToolTip="105 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=105}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="120" Click="RideDurationQuarter_Click" ToolTip="120 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=120}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="2 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="135" Click="RideDurationQuarter_Click" ToolTip="135 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=135}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="150" Click="RideDurationQuarter_Click" ToolTip="150 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=150}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="165" Click="RideDurationQuarter_Click" ToolTip="165 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=165}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="180" Click="RideDurationQuarter_Click" ToolTip="180 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=180}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="3 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="195" Click="RideDurationQuarter_Click" ToolTip="195 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=195}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="210" Click="RideDurationQuarter_Click" ToolTip="210 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=210}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="225" Click="RideDurationQuarter_Click" ToolTip="225 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=225}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="240" Click="RideDurationQuarter_Click" ToolTip="240 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=240}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="4 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="255" Click="RideDurationQuarter_Click" ToolTip="255 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=255}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="270" Click="RideDurationQuarter_Click" ToolTip="270 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=270}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="285" Click="RideDurationQuarter_Click" ToolTip="285 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=285}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="300" Click="RideDurationQuarter_Click" ToolTip="300 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=300}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="5 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
-                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
-                                        <UniformGrid Rows="2" Columns="2"><Button Tag="315" Click="RideDurationQuarter_Click" ToolTip="315 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=315}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="330" Click="RideDurationQuarter_Click" ToolTip="330 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=330}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="345" Click="RideDurationQuarter_Click" ToolTip="345 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=345}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Tag="360" Click="RideDurationQuarter_Click" ToolTip="360 мин"
-                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=360}"
-                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
-                                    </Border>
-                                    <TextBlock Text="6 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                                </StackPanel></UniformGrid>
+                                <TextBox Text="{Binding AverageTimeMinutesText, UpdateSourceTrigger=PropertyChanged}"
+                                         TextChanged="RideDurationTextBox_TextChanged"
+                                         Height="34"
+                                         ToolTip="Время поездки в минутах; можно ввести вручную или выбрать на циферблате"/>
+                                <Border Margin="0,7,0,0" Padding="8,6"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        BorderBrush="{DynamicResource ComboBoxBorderBrush}"
+                                        BorderThickness="1" CornerRadius="8">
+                                    <UniformGrid Rows="1" Columns="6">
+                                        <Button Tag="1" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 1: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=1}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=1}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="1 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Tag="2" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 2: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=2}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=2}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="2 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Tag="3" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 3: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=3}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=3}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="3 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Tag="4" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 4: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=4}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=4}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="4 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Tag="5" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 5: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=5}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=5}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="5 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Tag="6" Click="RideDurationClock_Click"
+                                                ToolTip="Часы 6: нажми для выбора следующего интервала"
+                                                Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <Grid Width="54" Height="54">
+                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                             Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
+                                                    <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                                    <TextBlock Text="3" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                    <TextBlock Text="6" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="9" FontSize="8" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}"
+                                                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                                    <Line X1="27" Y1="28" X2="27" Y2="12"
+                                                          Stroke="{DynamicResource AccentBrush}" StrokeThickness="2.5"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                                                        <Line.RenderTransform>
+                                                            <RotateTransform CenterX="27" CenterY="27"
+                                                                Angle="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockAngleConverter}, ConverterParameter=6}"/>
+                                                        </Line.RenderTransform>
+                                                    </Line>
+                                                    <Ellipse Width="5" Height="5" Fill="{DynamicResource AccentBrush}"
+                                                             HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockValueConverter}, ConverterParameter=6}"
+                                                           FontSize="10" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}"
+                                                           HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="6 ч" FontSize="9"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </UniformGrid>
                                 </Border>
                             </StackPanel>
                             <StackPanel Visibility="{Binding IsMaintenanceEvent, Converter={StaticResource BoolToVis}}">
