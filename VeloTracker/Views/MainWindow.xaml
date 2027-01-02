@@ -11,6 +11,15 @@
         <local:RideClockAngleConverter x:Key="RideClockAngleConverter" />
         <local:RideClockIsDisabledConverter x:Key="RideClockIsDisabledConverter" />
         <local:RideDurationLabelConverter x:Key="RideDurationLabelConverter" />
+        <Style x:Key="RideClockButtonStyle" TargetType="Button">
+            <Setter Property="Opacity" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.35"/>
+                    <Setter Property="Background" Value="{DynamicResource ComboBoxBorderBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="MenuTileBaseStyle" TargetType="Button">
             <Setter Property="Height" Value="62"/><Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="10,6"/><Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
@@ -135,7 +144,7 @@
                                         BorderBrush="{DynamicResource ComboBoxBorderBrush}"
                                         BorderThickness="1" CornerRadius="8">
                                     <UniformGrid Rows="1" Columns="6">
-                                        <Button Tag="1" Click="RideDurationClock_Click"
+                                        <Button Tag="1" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=1}"
                                                 ToolTip="Часы 1: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
@@ -171,7 +180,7 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="2" Click="RideDurationClock_Click"
+                                        <Button Tag="2" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=2}"
                                                 ToolTip="Часы 2: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
@@ -207,7 +216,7 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="3" Click="RideDurationClock_Click"
+                                        <Button Tag="3" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=3}"
                                                 ToolTip="Часы 3: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
@@ -243,7 +252,7 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="4" Click="RideDurationClock_Click"
+                                        <Button Tag="4" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=4}"
                                                 ToolTip="Часы 4: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
@@ -279,7 +288,7 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="5" Click="RideDurationClock_Click"
+                                        <Button Tag="5" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=5}"
                                                 ToolTip="Часы 5: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
@@ -315,7 +324,7 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="6" Click="RideDurationClock_Click"
+                                        <Button Tag="6" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
                                                 IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=6}"
                                                 ToolTip="Часы 6: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
