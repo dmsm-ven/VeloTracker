@@ -10,6 +10,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <local:RideClockAngleConverter x:Key="RideClockAngleConverter" />
         <local:RideClockFaceFillConverter x:Key="RideClockFaceFillConverter" />
+        <local:RideClockPartialFillGeometryConverter x:Key="RideClockPartialFillGeometryConverter" />
         <local:RideDurationLabelConverter x:Key="RideDurationLabelConverter" />
         <Style x:Key="MenuTileBaseStyle" TargetType="Button">
             <Setter Property="Height" Value="62"/><Setter Property="Margin" Value="0"/>
