@@ -108,9 +108,10 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SetRideDuration(int minutes)
+    private void SetRideDuration(string? minutesText)
     {
-        if (minutes is < 15 or > 360 || minutes % 15 != 0) return;
+        if (!int.TryParse(minutesText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes) ||
+            minutes is < 15 or > 360 || minutes % 15 != 0) return;
         SelectedRideDurationMinutes = minutes;
         AverageTimeMinutesText = minutes.ToString(CultureInfo.CurrentCulture);
     }
