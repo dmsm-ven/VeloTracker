@@ -69,6 +69,27 @@ public partial class MainWindow : FluentWindow
 }
 
 
+public sealed class RideClockAngleConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        var totalMinutes = value is int minutes ? Math.Clamp(minutes, 0, 360) : 0;
+        if (!int.TryParse(parameter?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
+            return 0d;
+
+        var clockMinutes = Math.Clamp(totalMinutes - ((hourIndex - 1) * 60), 0, 60);
+        return clockMinutes switch
+        {
+            15 => 90d,
+            30 => 180d,
+            45 => 270d,
+            _ => 0d
+        };
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
+}
+
 public sealed class RideClockIsDisabledConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
