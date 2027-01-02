@@ -113,8 +113,10 @@ public sealed class RideClockPartialFillGeometryConverter : IValueConverter
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
         var totalMinutes = value is int minutes ? Math.Clamp(minutes, 0, 360) : 0;
-        var elapsedMinutes = Math.Clamp(totalMinutes - 120, 0, 60);
+        if (!int.TryParse(parameter?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var hourIndex))
+            return Geometry.Empty;
 
+        var elapsedMinutes = Math.Clamp(totalMinutes - ((hourIndex - 1) * 60), 0, 60);
         if (elapsedMinutes is not (15 or 30 or 45))
             return Geometry.Empty;
 
