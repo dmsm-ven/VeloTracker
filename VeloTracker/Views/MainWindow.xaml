@@ -2,11 +2,13 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:local="clr-namespace:VeloTracker.Views"
                  Icon="pack://application:,,,/Assets/app-icon.ico"
         Title="VeloTracker" Height="850" Width="1220" MinHeight="700" MinWidth="980"
         WindowStartupLocation="CenterScreen" ExtendsContentIntoTitleBar="True">
     <ui:FluentWindow.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <local:DurationQuarterBrushConverter x:Key="DurationQuarterBrushConverter" />
         <Style x:Key="MenuTileBaseStyle" TargetType="Button">
             <Setter Property="Height" Value="62"/><Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="10,6"/><Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
@@ -105,14 +107,12 @@
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <TextBlock Grid.Row="0" Text="{Binding ActiveViewTitle}" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8"/>
                     <Grid Grid.Row="1">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.3*"/></Grid.ColumnDefinitions>
-                        <!-- First field depends on the active tile. -->
-                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <!-- Each ride field occupies its own column. -->
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
                             <StackPanel Visibility="{Binding IsRideEvent, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Пройдено, км" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
                                 <ui:TextBox Text="{Binding DistanceKmText, UpdateSourceTrigger=PropertyChanged}" Height="34" ToolTip="Длина поездки в километрах"/>
-                                <TextBlock Text="Среднее время, мин (необязательно)" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,7,0,3" TextWrapping="Wrap"/>
-                                <ui:TextBox Text="{Binding AverageTimeMinutesText, UpdateSourceTrigger=PropertyChanged}" Height="34" ToolTip="Среднее время поездки в минутах; оставь пустым, если не хочешь указывать"/>
                             </StackPanel>
                             <StackPanel Visibility="{Binding ShowsSubtype, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Тип события" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
@@ -121,23 +121,107 @@
                                 </ComboBox>
                             </StackPanel>
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Margin="0,0,18,0">
-                            <TextBlock Text="Дата события" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
-                            <DatePicker SelectedDate="{Binding SelectedDate}" Height="34"/>
-                            <TextBlock Text="Указывай дату фактической поездки или работы." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,6,0,0"/>
-                        </StackPanel>
-                        <StackPanel Grid.Column="2">
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <StackPanel Visibility="{Binding IsRideEvent, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Среднее время, мин" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
+                                <ui:TextBox Text="{Binding AverageTimeMinutesText, UpdateSourceTrigger=PropertyChanged}" Height="34" ToolTip="Время поездки в минутах; можно ввести вручную или выбрать на часах"/>
+                                <Border Height="60" Margin="0,5,0,0" Padding="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource ComboBoxBorderBrush}" BorderThickness="1" CornerRadius="8">
+                                    <UniformGrid Rows="1" Columns="6"><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="15" ToolTip="15 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=15}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="30" ToolTip="30 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=30}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="45" ToolTip="45 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=45}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="60" ToolTip="60 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=60}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="1 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="75" ToolTip="75 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=75}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="90" ToolTip="90 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=90}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="105" ToolTip="105 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=105}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="120" ToolTip="120 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=120}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="2 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="135" ToolTip="135 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=135}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="150" ToolTip="150 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=150}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="165" ToolTip="165 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=165}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="180" ToolTip="180 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=180}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="3 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="195" ToolTip="195 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=195}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="210" ToolTip="210 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=210}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="225" ToolTip="225 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=225}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="240" ToolTip="240 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=240}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="4 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="255" ToolTip="255 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=255}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="270" ToolTip="270 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=270}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="285" ToolTip="285 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=285}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="300" ToolTip="300 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=300}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="5 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel><StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                    <Border Width="38" Height="38" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource ComboBoxBorderBrush}" Background="{DynamicResource SurfaceBrush}" Padding="3">
+                                        <UniformGrid Rows="2" Columns="2"><Button Command="{Binding SetRideDurationCommand}" CommandParameter="315" ToolTip="315 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=315}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="330" ToolTip="330 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=330}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="345" ToolTip="345 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=345}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/><Button Command="{Binding SetRideDurationCommand}" CommandParameter="360" ToolTip="360 мин"
+                                            Background="{Binding SelectedRideDurationMinutes, Converter={StaticResource DurationQuarterBrushConverter}, ConverterParameter=360}"
+                                            BorderThickness="0" Padding="0" Margin="1" Cursor="Hand"/></UniformGrid>
+                                    </Border>
+                                    <TextBlock Text="6 ч" FontSize="10" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                                </StackPanel></UniformGrid>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Visibility="{Binding IsMaintenanceEvent, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Примечание" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
+                                <ui:TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="74"/>
+                            </StackPanel>
                             <StackPanel Visibility="{Binding IsPartEvent, Converter={StaticResource BoolToVis}}">
                                 <TextBlock Text="Название / модель / бренд" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
                                 <ui:TextBox Text="{Binding ItemName, UpdateSourceTrigger=PropertyChanged}" Height="34" ToolTip="Модель, бренд или артикул"/>
                                 <TextBlock Text="Стоимость, необязательно" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,7,0,3"/>
                                 <ui:TextBox Text="{Binding CostText, UpdateSourceTrigger=PropertyChanged}" Height="34" ToolTip="Стоимость детали"/>
                             </StackPanel>
-                            <StackPanel Visibility="{Binding IsMaintenanceEvent, Converter={StaticResource BoolToVis}}">
-                                <TextBlock Text="Примечание" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
-                                <ui:TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Height="74"/>
-                            </StackPanel>
-                            <TextBlock Visibility="{Binding IsRideEvent, Converter={StaticResource BoolToVis}}" Text="Записывай каждую поездку — общий километраж и количество поездок пересчитаются автоматически." TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Дата события" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,3"/>
+                            <DatePicker SelectedDate="{Binding SelectedDate}" Height="34"/>
+                            <TextBlock Text="Указывай дату фактической поездки или работы." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,6,0,0"/>
                         </StackPanel>
                     </Grid>
                     <Grid Grid.Row="2" Margin="0,8,0,0">
