@@ -115,10 +115,13 @@ public partial class MainViewModel : ObservableObject
         if (hourIndex is < 1 or > 6)
             return;
 
-        // Каждые часы выбирают свой диапазон:
-        // 2-й циферблат: 120 -> 75 -> 90 -> 105 -> 0 -> 120.
+        // Третий циферблат задаёт четверти часа внутри третьего часа:
+        // 180 -> 135 -> 150 -> 165 -> 180.
+        // Для остальных циферблатов сохраняется прежний цикл.
         var hourBase = hourIndex * 60;
-        var values = new[] { hourBase, hourBase - 45, hourBase - 30, hourBase - 15, 0 };
+        var values = hourIndex == 3
+            ? new[] { hourBase, hourBase - 45, hourBase - 30, hourBase - 15 }
+            : new[] { hourBase, hourBase - 45, hourBase - 30, hourBase - 15, 0 };
         var currentIndex = Array.IndexOf(values, SelectedRideDurationMinutes);
         var nextValue = values[(currentIndex + 1) % values.Length];
 
