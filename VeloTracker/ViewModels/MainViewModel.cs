@@ -100,20 +100,31 @@ public partial class MainViewModel : ObservableObject
     public string ActiveViewTitle => IsRideEvent ? "Километраж" : IsMaintenanceEvent ? "Обслуживание" : "Детали";
     public string HistorySummary => $"Записей в списке: {Events.Count} · Поездок всего: {TotalRideCount} · Пробег всего: {TotalDistanceKm:N1} км";
 
-    partial void OnAverageTimeMinutesTextChanged(string value)
+    partial void OnAverageTimeMinutesTextChanged(string value) => UpdateRideDurationFromText(value);
+
+    public void UpdateRideDurationFromText(string? value)
     {
         SelectedRideDurationMinutes = int.TryParse(value, NumberStyles.Integer, CultureInfo.CurrentCulture, out var minutes)
             ? Math.Clamp(minutes, 0, 360)
             : 0;
     }
 
+    public void SetRideDurationFromSelector(int minutes)
+    {
+        if (minutes is < 15 or > 360 || minutes % 15 != 0)
+            return;
+
+        AverageTimeMinutesText = minutes.ToString(CultureInfo.CurrentCulture);
+        SelectedRideDurationMinutes = minutes;
+    }
+
     [RelayCommand]
     private void SetRideDuration(string? minutesText)
     {
-        if (!int.TryParse(minutesText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes) ||
-            minutes is < 15 or > 360 || minutes % 15 != 0) return;
-        SelectedRideDurationMinutes = minutes;
-        AverageTimeMinutesText = minutes.ToString(CultureInfo.CurrentCulture);
+        if (!int.TryParse(minutesText, NumberStyles.Integer, CultureInfo.InvariantCulture, out var minutes))
+            return;
+
+        SetRideDurationFromSelector(minutes);
     }
 
     partial void OnTotalDistanceKmChanged(double value) => OnPropertyChanged(nameof(HistorySummary));
