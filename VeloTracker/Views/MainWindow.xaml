@@ -9,17 +9,8 @@
     <ui:FluentWindow.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <local:RideClockAngleConverter x:Key="RideClockAngleConverter" />
-        <local:RideClockIsDisabledConverter x:Key="RideClockIsDisabledConverter" />
+        <local:RideClockFaceFillConverter x:Key="RideClockFaceFillConverter" />
         <local:RideDurationLabelConverter x:Key="RideDurationLabelConverter" />
-        <Style x:Key="RideClockButtonStyle" TargetType="Button">
-            <Setter Property="Opacity" Value="1"/>
-            <Style.Triggers>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Opacity" Value="0.35"/>
-                    <Setter Property="Background" Value="{DynamicResource ComboBoxBorderBrush}"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
         <Style x:Key="MenuTileBaseStyle" TargetType="Button">
             <Setter Property="Height" Value="62"/><Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="10,6"/><Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
@@ -144,13 +135,13 @@
                                         BorderBrush="{DynamicResource ComboBoxBorderBrush}"
                                         BorderThickness="1" CornerRadius="8">
                                     <UniformGrid Rows="1" Columns="6">
-                                        <Button Tag="1" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=1}"
+                                        <Button Tag="1" Click="RideDurationClock_Click"
+                                                1}"
                                                 ToolTip="Часы 1: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=1}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -180,13 +171,13 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="2" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=2}"
+                                        <Button Tag="2" Click="RideDurationClock_Click"
+                                                2}"
                                                 ToolTip="Часы 2: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=2}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -216,13 +207,13 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="3" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=3}"
+                                        <Button Tag="3" Click="RideDurationClock_Click"
+                                                3}"
                                                 ToolTip="Часы 3: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=3}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -252,13 +243,13 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="4" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=4}"
+                                        <Button Tag="4" Click="RideDurationClock_Click"
+                                                4}"
                                                 ToolTip="Часы 4: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=4}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -288,13 +279,13 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="5" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=5}"
+                                        <Button Tag="5" Click="RideDurationClock_Click"
+                                                5}"
                                                 ToolTip="Часы 5: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=5}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -324,13 +315,13 @@
                                                            HorizontalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Tag="6" Style="{StaticResource RideClockButtonStyle}" Click="RideDurationClock_Click"
-                                                IsEnabled="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockIsDisabledConverter}, ConverterParameter=6}"
+                                        <Button Tag="6" Click="RideDurationClock_Click"
+                                                6}"
                                                 ToolTip="Часы 6: нажми для выбора следующего интервала"
                                                 Background="Transparent" BorderThickness="0" Padding="2" Cursor="Hand">
                                             <StackPanel HorizontalAlignment="Center">
                                                 <Grid Width="54" Height="54">
-                                                    <Ellipse Fill="{DynamicResource WindowBackgroundBrush}"
+                                                    <Ellipse Fill="{Binding SelectedRideDurationMinutes, Converter={StaticResource RideClockFaceFillConverter}, ConverterParameter=6}"
                                                              Stroke="{DynamicResource ComboBoxBorderBrush}" StrokeThickness="1.5"/>
                                                     <TextBlock Text="12" FontSize="8" FontWeight="SemiBold"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
@@ -407,11 +398,24 @@
                                  HorizontalScrollBarVisibility="Hidden"
                                  RowBackground="{DynamicResource SurfaceBrush}" AlternatingRowBackground="{DynamicResource AlternateRowBrush}" SelectionMode="Single">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Дата поездки" Binding="{Binding EventDate, StringFormat={}{0:dd.MM.yyyy}}" Width="1.1*"/>
-                            <DataGridTextColumn Header="День недели" Binding="{Binding DayOfWeekText}" Width="1.1*"/>
+                            <DataGridTextColumn Header="Дата поездки" Binding="{Binding EventDateWithDayOfWeek}" Width="1.5*"/>
                             <DataGridTextColumn Header="Дней назад" Binding="{Binding DaysAgoText}" Width="1.1*"/>
-                            <DataGridTextColumn Header="Пробег, км" Binding="{Binding DistanceKm, StringFormat={}{0:N1}}" Width="1.1*"/>
-                            <DataGridTextColumn Header="Среднее время, мин" Binding="{Binding AverageTimeMinutes, TargetNullValue=—}" Width="1.4*"/>
+                            <DataGridTemplateColumn Header="Пробег, км" Width="1.5*">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid Height="22" VerticalAlignment="Center">
+                                            <ProgressBar Minimum="0" Maximum="{Binding DataContext.MaxRideDistanceKm, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                         Value="{Binding DistanceKm}" Height="16" VerticalAlignment="Center"
+                                                         Background="{DynamicResource WindowBackgroundBrush}"
+                                                         Foreground="{DynamicResource AccentFillColorDefaultBrush}"/>
+                                            <TextBlock Text="{Binding DistanceKm, StringFormat={}{0:N1}}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       FontSize="11" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Среднее время" Binding="{Binding AverageTimeText}" Width="1.4*"/>
                         </DataGrid.Columns>
                     </ui:DataGrid>
                     <ui:DataGrid Grid.Row="1" ItemsSource="{Binding MaintenanceEvents}" Visibility="{Binding IsMaintenanceEvent, Converter={StaticResource BoolToVis}}"
